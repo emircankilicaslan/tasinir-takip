@@ -146,4 +146,18 @@ class ApiIntegrationTest {
         for (int i = 0; i < 5; i++) assertThat(call(HttpMethod.POST, "/api/auth/login", null, wrong).status()).isEqualTo(401);
         assertThat(call(HttpMethod.POST, "/api/auth/login", null, wrong).status()).isEqualTo(429);
     }
+
+    @Test @Order(20)
+    void aramaBuyukHarfliEtiketiVeTurkceIHarfiniBulur() throws Exception {
+        String tek = login("teknisyen");
+        for (String q : new String[] {"BIL-0001", "bil-0001", "Bilgi"}) {
+            var res = mvc.perform(get("/api/assets").param("q", q).header("Authorization", "Bearer " + tek))
+                    .andReturn().getResponse();
+            assertThat(res.getStatus()).isEqualTo(200);
+            if (!q.equals("Bilgi")) assertThat(res.getContentAsString()).as(q).contains("BIL-0001");
+        }
+        var masaustu = mvc.perform(get("/api/assets").param("q", "DİZÜSTÜ").header("Authorization", "Bearer " + tek))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(masaustu).contains("BIL-0001");
+    }
 }

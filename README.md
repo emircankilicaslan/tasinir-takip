@@ -91,7 +91,7 @@ erDiagram
 
 ## Testler
 
-Gerçek PostgreSQL üzerinde 8 uçtan uca test: 401/403, başkasının zimmetine erişim, soft delete, denetim izinin değiştirilemezliği, parola özetinin sızmaması, talep akışı, sayım farkları, sayfalama sınırı ve giriş kilidi.
+Gerçek PostgreSQL üzerinde 9 uçtan uca test: 401/403, başkasının zimmetine erişim, soft delete, denetim izinin değiştirilemezliği, parola özetinin sızmaması, talep akışı, sayım farkları, sayfalama sınırı ve giriş kilidi.
 
 ```bash
 cd backend

@@ -15,7 +15,8 @@ final class Paging {
 
     /** LIKE özel karakterleri kaçırılmış "içerir" deseni. */
     static String contains(String text) {
-        return "%" + text.trim().toLowerCase(java.util.Locale.forLanguageTag("tr"))
+        // Veritabanındaki lower() ile aynı sonuç: "I" -> "i", "İ" -> "i" (Java tek başına "İ" harfini iki karaktere çevirir)
+        return "%" + text.trim().replace('İ', 'i').toLowerCase(java.util.Locale.ROOT)
                 .replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
     }
 }
